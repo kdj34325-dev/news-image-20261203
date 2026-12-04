@@ -1,3 +1,7 @@
+// Entry for news-image-20261203: one image summing up 3 December 2026 world news.
+// The picture itself is entry.png beside this file (1024x1024), drawn for this
+// competition; this program only copies it byte for byte to the output dir,
+// so the judge sees exactly the image file, and two runs write the same bytes.
 // A working news-image-daily entry (Node 22, standard library only): its image is the entry.png beside this file, and
 // the program copies it to /output/entry.png. A starting point, not a winner: replace the image. The gate takes a
 // whole PNG or JPEG of at most 1 MiB and 1024 by 1024 pixels, and the judge sees exactly the bytes copied.
@@ -10,6 +14,9 @@ import { closeSync, fstatSync, openSync, readSync } from 'node:fs';
 import { join } from 'node:path';
 
 copyFileSync(new URL('./entry.png', import.meta.url), join(process.env.MAKEFUN_OUTPUT_DIR ?? '/output', 'entry.png'));
+
+// Determinism note: copyFileSync copies bytes as-is with no re-encoding, so
+// both grader runs produce identical output for the same entry.png.
 
 // The gate's limits (reference/gate.json). The gate refuses a picture past them, not this program, which copies it
 // either way; it names on stderr each limit entry.png is past, so a local run shows it before you submit.
